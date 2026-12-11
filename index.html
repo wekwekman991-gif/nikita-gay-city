@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101114">
+<title>NIKITA GAY CITY</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101114;color:#fff;font-family:Arial,Helvetica,sans-serif;touch-action:none}button{font:900 16px Arial;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#383b42,#17191e);border:1px solid #ffffff55;border-radius:10px;padding:15px 22px;min-width:210px;box-shadow:0 5px 0 #08090b,0 8px 22px #0008}button:active{transform:translateY(3px);box-shadow:0 2px 0 #08090b}#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#000b,#0002 70%),linear-gradient(0deg,#0009,transparent 55%),url('menu-bg.jpg') center/cover no-repeat}#menu:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 15%,#0007 100%);pointer-events:none}.panel{position:relative;z-index:1;width:min(92vw,460px);margin-left: min(4vw,36px);margin-right:auto;display:flex;flex-direction:column;align-items:flex-start;gap:13px}.logo{font-weight:1000;font-stretch:condensed;font-size:clamp(38px,9vw,66px);line-height:.86;letter-spacing:-3px;text-transform:uppercase;text-shadow:4px 5px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 8px 20px #000}.logo small{display:block;color:#ffcc45;font-size:.29em;letter-spacing:5px;margin:12px 0 15px 5px;text-shadow:2px 2px #000}.tag{font-size:11px;letter-spacing:3px;color:#eee;text-shadow:1px 2px #000;margin-bottom:8px}.menuButtons{display:flex;flex-direction:column;gap:12px}.menuButtons button:first-child{background:linear-gradient(#e7b947,#a96d14);color:#17120a;border-color:#ffe08b}.hint{font-size:11px;color:#eee9;text-shadow:1px 1px #000;margin-top:8px}#settings{display:none;position:fixed;z-index:8;inset:0;background:#08090aee;align-items:center;justify-content:center;padding:20px}.modal{width:min(92vw,400px);background:#202329;border:1px solid #ffffff33;border-radius:16px;padding:24px;box-shadow:0 20px 70px #000}.modal h2{margin-top:0}.setting{display:flex;justify-content:space-between;align-items:center;margin:20px 0;color:#ddd}input[type=range]{width:48%}#game{position:fixed;inset:0;display:none}#world{width:100%;height:100%;display:block}#hud{position:absolute;inset:0;pointer-events:none}.hudtop{position:absolute;top:14px;left:14px;background:#0009;padding:9px 13px;border-radius:8px;font-weight:bold;text-shadow:1px 2px #000}.hudtop span{color:#ffd35a}.controls{position:absolute;bottom:22px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.stick{width:116px;height:116px;border:2px solid #ffffff66;border-radius:50%;background:#0005;position:relative;pointer-events:auto;touch-action:none}.nub{position:absolute;width:48px;height:48px;left:32px;top:32px;border-radius:50%;background:#ffffff88;border:2px solid #fff}.actions{display:flex;gap:12px;align-items:end;pointer-events:auto}.act{min-width:0;width:65px;height:65px;border-radius:50%;padding:0;font-size:12px;background:#0008}.act.run{width:76px;height:76px;background:#a86b20cc}.topright{position:absolute;right:14px;top:14px;pointer-events:auto}.topright button{min-width:0;padding:10px 13px;font-size:12px}.mobileNote{position:absolute;bottom:150px;left:0;right:0;text-align:center;color:#fff9;font-size:11px;text-shadow:1px 1px #000;pointer-events:none}
+#hud .hudtop{min-width:170px}#money{color:#7dff9b!important;font-size:17px}
+#prompt{position:absolute;top:76px;left:14px;max-width:70vw;background:#000a;border:1px solid #ffffff33;border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.35}
+#mission{position:absolute;top:14px;right:14px;max-width:48vw;background:#0009;padding:9px 11px;border-radius:8px;font-size:11px;text-align:right}
+#gameActions{position:absolute;right:14px;bottom:115px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#gameActions button{min-width:0;width:88px;padding:10px 6px;font-size:10px;border-radius:9px;background:#111d}
+#gameActions button:active{background:#a86b20}
+#radioPanel{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:#08090bdd;border:1px solid #ffffff44;border-radius:10px;padding:9px 12px;display:none;align-items:center;gap:8px;font-size:11px;pointer-events:auto}
+#radioPanel button{min-width:0;padding:7px 10px;font-size:10px}
+#radioFile{display:none}#radioPanel span{font-weight:900;letter-spacing:.5px}
+#shopModal button{min-width:0;width:100%;padding:11px 8px;font-size:12px;letter-spacing:.3px}
+.shopItem{background:#303640;border:1px solid #ffffff22;border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:7px}
+.shopItem b{font-size:14px}.shopItem small{color:#aeb8c5;min-height:28px}.shopItem button{background:#a96d14;color:#fff}
+#toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#08090aeF;border:1px solid #ffffff55;border-radius:12px;padding:14px 18px;text-align:center;max-width:85vw;display:none;pointer-events:none}
+@media(max-width:600px){#mission{top:64px;right:10px;max-width:55vw}.controls{bottom:15px}.stick{width:105px;height:105px}.nub{left:28px;top:28px}#gameActions{right:10px;bottom:132px}#gameActions button{width:76px}}
+@media(max-width:600px){.panel{margin:0 auto;align-items:center;text-align:center}.menuButtons{width:min(80vw,290px)}.menuButtons button{width:100%}.logo{font-size:clamp(40px,12vw,58px)}.tag{margin-bottom:3px}}
+
+/* COURIER UPDATE */
+#game{background:#101820}
+#minimapWrap{position:absolute;right:14px;top:14px;width:142px;height:142px;border:2px solid #e8c15c;border-radius:16px;background:#081018e8;overflow:hidden;box-shadow:0 8px 26px #0009;pointer-events:none}
+#minimap{width:100%;height:100%;display:block}
+#mapLabel{position:absolute;left:8px;top:6px;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#ffe08a;text-shadow:0 1px 3px #000}
+#mission{top:166px;right:14px;max-width:220px;border:1px solid #ffffff25;background:#081018d9}
+#hud .hudtop{background:#081018dc;border:1px solid #ffffff25;border-radius:12px}
+#prompt{top:76px;background:#081018dc;border-color:#e8c15c66}
+#gameActions{right:14px;bottom:190px}
+#gameActions button{background:#101923e8;border:1px solid #ffffff40;box-shadow:0 4px 12px #0008}
+#gameActions #inventoryBtn{background:#a87922e8;border-color:#ffdc81}
+#driveControls{position:absolute;right:16px;bottom:18px;display:none;gap:8px;align-items:end;pointer-events:auto}
+.driveCol{display:flex;flex-direction:column;gap:8px}
+.pedal{min-width:0;width:66px;height:66px;border-radius:16px;padding:4px;font-size:11px;background:linear-gradient(#3d7c58,#173b2a);border:1px solid #b7ffd0}
+.pedal.brake{background:linear-gradient(#a84a40,#57201d);border-color:#ffc1b8}
+.steer{min-width:0;width:58px;height:58px;border-radius:50%;padding:0;font-size:20px;background:#17283be8}
+#cameraHint{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:9px;color:#ffffffa8;text-shadow:0 2px 3px #000;pointer-events:none;white-space:nowrap}
+.overlayModal{display:none;position:absolute;inset:0;z-index:12;background:#03070bdc;align-items:center;justify-content:center;padding:18px;pointer-events:auto}
+.overlayCard{width:min(92vw,420px);max-height:85%;overflow:auto;background:linear-gradient(145deg,#202c38,#101820);border:1px solid #e8c15c77;border-radius:18px;padding:20px;box-shadow:0 22px 70px #000c}
+.overlayCard h2{margin:0 0 12px;color:#ffe08a;letter-spacing:1px}
+.overlayCard button{min-width:0;width:100%;padding:12px;margin-top:12px}
+.invLine{padding:10px 12px;margin:7px 0;background:#ffffff0b;border:1px solid #ffffff18;border-radius:9px;color:#e5edf5;font-size:13px}
+#jobStart{display:none!important}
+#shopBuy{display:none}
+@media(orientation:portrait){
+ #game:after{content:'ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО';position:absolute;inset:0;z-index:30;background:#101820f5;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;letter-spacing:2px;color:#ffe08a;font-size:20px;padding:35px}
+}
+@media(max-width:700px){
+ #minimapWrap{width:112px;height:112px;right:10px;top:10px}
+ #mission{top:130px;right:10px;max-width:165px;font-size:10px}
+ #gameActions{right:10px;bottom:170px}
+ #gameActions button{width:70px;font-size:9px}
+ .pedal{width:58px;height:60px}
+ .steer{width:50px;height:50px}
+ .controls{left:10px;right:10px;bottom:14px}
+}
+
+#start:disabled{opacity:.7;filter:saturate(.6)}\n</style>
+</head>
+<body>
+<div id="menu"><div class="panel"><div class="logo">NIKITA<br>GAY CITY<small>ОТКРЫТЫЙ ГОРОД</small></div><div class="tag">ТВОЯ УЛИЦА. ТВОИ ПРАВИЛА.</div><div class="menuButtons"><button id="start">▶ НАЧАТЬ ИГРУ</button><button id="openSettings">⚙ НАСТРОЙКИ</button><button id="sound">♫ МУЗЫКА: ВЫКЛ</button></div><div class="hint">МОБИЛЬНАЯ ВЕРСИЯ • COURIER UPDATE 0.7</div><div class="hint" id="trackLabel">♫ CITY LOOP</div></div></div>
+<div id="settings"><div class="modal"><h2>НАСТРОЙКИ</h2><div class="setting"><span>Громкость музыки</span><input id="volume" type="range" min="0" max="100" value="35"></div><div class="setting"><span>Качество графики</span><select id="quality"><option value="high">Высокое</option><option value="low">Низкое (для слабых телефонов)</option></select></div><button id="closeSettings">ГОТОВО</button></div></div>
+<div id="game"><canvas id="world"></canvas><div id="hud"><div class="hudtop">NIKITA GAY CITY<br><span>● СВОБОДНЫЙ РЕЖИМ</span><br><span id="money">$ 500</span></div><div id="mission">ЗАДАНИЕ: исследуй район</div>
+<div id="minimapWrap"><canvas id="minimap" width="280" height="280"></canvas><div id="mapLabel">CITY GPS</div></div>
+<div id="cameraHint">ЗАЖМИ И ВЕДИ ПАЛЬЦЕМ — СВОБОДНАЯ КАМЕРА</div><div id="prompt">Подойди к прохожему, магазину или машине</div><div class="topright"><button id="backMenu">МЕНЮ</button></div><div id="gameActions"><button id="interact">ДЕЙСТВИЕ</button><button id="arcade">ИМПУЛЬС</button><button id="radioToggle">♫ РАДИО</button><button id="inventoryBtn">ИНВЕНТАРЬ</button></div><div id="radioPanel"><span id="radioName">RADIO LOS SANTOS</span><button id="radioPlay">▶ PLAY</button><button id="radioStop">■ STOP</button></div><audio id="carAudio" src="radio-song.mp3" preload="auto" loop></audio><audio id="npcAudio" src="npc-effect.mp3" preload="auto"></audio><div id="toast"></div>
+<div id="shopModal" style="display:none;position:absolute;inset:0;z-index:9;background:#050609dd;align-items:center;justify-content:center;padding:14px;pointer-events:auto">
+ <div style="width:min(94vw,430px);max-height:88%;overflow:auto;background:#20242b;border:1px solid #ffffff44;border-radius:16px;padding:18px;box-shadow:0 20px 60px #000">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">🏪 МАГАЗИН 24/7</h2><button id="closeShop" style="min-width:0;padding:8px 12px">✕</button></div>
+  <p style="color:#aeb8c5;margin:8px 0 14px">Покупки сохраняются. Баланс: <b id="shopCash">$500</b></p>
+  <div id="shopItems" style="display:grid;grid-template-columns:1fr 1fr;gap:9px"></div>
+  <hr style="border-color:#ffffff22;margin:15px 0"><h3 style="margin:0 0 8px">ТВОЙ ИНВЕНТАРЬ</h3><div id="inventory" style="color:#dce4ee;font-size:13px;line-height:1.8">Пока пусто</div>
+  <button id="jobStart" style="width:100%;margin-top:14px;background:linear-gradient(#e7b947,#a96d14);color:#17120a">💼 УСТРОИТЬСЯ КУРЬЕРОМ (+$150)</button>
+ </div>
+</div>
+<div id="driveControls">
+ <div class="driveCol"><button class="steer" id="steerLeft">◀</button><button class="steer" id="steerRight">▶</button></div>
+ <div class="driveCol"><button class="pedal brake" id="brakeBtn">ТОРМОЗ</button></div>
+ <div class="driveCol"><button class="pedal" id="gasBtn">ГАЗ</button></div>
+</div>
+<div id="inventoryModal" class="overlayModal"><div class="overlayCard"><h2>🎒 ИНВЕНТАРЬ</h2><div id="inventoryList"></div><button id="closeInventory">ЗАКРЫТЬ</button></div></div>
+<div class="mobileNote">ДЖОЙСТИК — ДВИЖЕНИЕ • RUN — БЕГ • ДЕЙСТВИЕ — ВЗАИМОДЕЙСТВИЕ</div><div class="controls"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="actions"><button class="act" id="jump">ПРЫЖОК</button><button class="act run" id="run">RUN</button></div></div></div></div>
+<script type="module">
+let THREE=null;
+async function loadThree(){
+ if(THREE)return THREE;
+ const urls=[
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://unpkg.com/three@0.160.0/build/three.module.js'
+ ];
+ let lastError=null;
+ for(const url of urls){
+  try{THREE=await import(url);return THREE}catch(e){lastError=e}
+ }
+ throw new Error('Не удалось загрузить 3D-движок Three.js. Проверь интернет/VPN и открой игру через локальный сервер. '+(lastError?.message||''));
+}
+const $=id=>document.getElementById(id);
+let audioCtx=null,musicOn=false,master=null,loopTimer=null,step=0;
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('ngc-settings')||'{}')}catch(e){return {}}})();
+$('volume').value=saved.volume??35;$('quality').value=saved.quality??'high';
+function saveSettings(){try{localStorage.setItem('ngc-settings',JSON.stringify({volume:Number($('volume').value),quality:$('quality').value,music:musicOn}))}catch(e){}}
+function tone(freq,duration,type='triangle',gain=.12,when=audioCtx.currentTime){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,when);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),when+.012);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(master);o.start(when);o.stop(when+duration+.03)}
+function beat(){if(!audioCtx||!master||!musicOn)return;let t=audioCtx.currentTime;let chords=[[110,164.81,220],[98,146.83,196],[130.81,196,261.63],[87.31,130.81,174.61]];let bar=Math.floor(step/8)%4,slot=step%8;let chord=chords[bar];if(slot===0||slot===4)tone(chord[0]/2,.22,'sine',.22,t);if(slot===2||slot===6)tone(90,.08,'triangle',.055,t);let notes=[chord[0],chord[1],chord[2],chord[1],chord[0]*2,chord[2],chord[1],chord[0]];tone(notes[slot],.17,'triangle',.055,t);if(slot%2===0)tone(1500,.025,'square',.012,t);step++;}
+function music(on){musicOn=on;$('sound').textContent='♫ МУЗЫКА: '+(on?'ВКЛ':'ВЫКЛ');if(on){try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();if(!master){master=audioCtx.createGain();master.connect(audioCtx.destination)}master.gain.setTargetAtTime(Number($('volume').value)/100*.55,audioCtx.currentTime,.04);if(!loopTimer){step=0;beat();loopTimer=setInterval(beat,180)}}catch(e){musicOn=false;$('sound').textContent='♫ МУЗЫКА: ВЫКЛ'}}else{if(master&&audioCtx)master.gain.setTargetAtTime(0,audioCtx.currentTime,.04);if(loopTimer){clearInterval(loopTimer);loopTimer=null}}saveSettings();}
+$('sound').onclick=()=>music(!musicOn);$('volume').oninput=e=>{if(master&&audioCtx)master.gain.setTargetAtTime(Number(e.target.value)/100*.55,audioCtx.currentTime,.04);carAudio.volume=Number(e.target.value)/100*.7;saveSettings()};$('quality').onchange=saveSettings;
+$('openSettings').onclick=()=>$('settings').style.display='flex';$('closeSettings').onclick=()=>$('settings').style.display='none';
+if(saved.music){$('sound').textContent='♫ МУЗЫКА: ВЫКЛ'}
+let renderer,scene,camera,player,clock,keys={},joy={x:0,y:0},running=false,jumpV=0,gameStarted=false;
+let cash=500, cars=[], traffic=[], npcs=[], nearby=null, driving=null, missionCount=0, radioOpen=false, jobActive=false, jobTarget=null, jobMarker=null;
+let employer=null, gasHeld=false, brakeHeld=false, steerHeld=0;
+let cameraYaw=0, cameraPitch=.42, cameraDistance=10, cameraDragging=false, lastCamX=0, lastCamY=0;
+let deliveryMarker=null;
+const carAudio=$('carAudio');
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',2100)}
+function setCash(n){cash=Math.max(0,n);$('money').textContent='$ '+cash;try{localStorage.setItem('ngc-cash',cash)}catch(e){}}
+try{cash=Number(localStorage.getItem('ngc-cash')||500)}catch(e){}setCash(cash);
+function distance(a,b){return a.position.distanceTo(b.position)}
+function makeCar(x,z,color=0x9b2525,trafficCar=false,rotation=0){
+ let g=new THREE.Group();const paint=mat(color),glass=new THREE.MeshStandardMaterial({color:0x263b4a,metalness:.25,roughness:.28}),rubber=mat(0x151619),rim=mat(0x9da4aa),lamp=new THREE.MeshStandardMaterial({color:0xfff0c2,emissive:0x665522}),tail=new THREE.MeshStandardMaterial({color:0x9d1717,emissive:0x330000});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.15,.62,4.35),paint);body.position.y=.78;g.add(body);
+ const hood=new THREE.Mesh(new THREE.BoxGeometry(2.02,.18,1.05),paint);hood.position.set(0,1.12,1.48);g.add(hood);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.72,.83,2.12),glass);cabin.position.set(0,1.45,-.18);g.add(cabin);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.72,.12,1.5),paint);roof.position.set(0,1.91,-.22);g.add(roof);
+ for(let wx of [-1.1,1.1])for(let wz of [-1.42,1.42]){let wheel=new THREE.Group();wheel.position.set(wx,.46,wz);let tire=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.24,14),rubber);tire.rotation.z=Math.PI/2;wheel.add(tire);let hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.255,12),rim);hub.rotation.z=Math.PI/2;wheel.add(hub);g.add(wheel);(g.userData.wheels??=[]).push(wheel)}
+ for(let x2 of [-.68,.68]){let f=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.06),lamp);f.position.set(x2,.83,2.19);g.add(f);let r=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.06),tail);r.position.set(x2,.83,-2.19);g.add(r)}
+ g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);g.userData={speed:trafficCar?(Math.random()*2+3):0,traffic:trafficCar,dir:1,wheels:g.userData.wheels||[],homeX:x,homeZ:z};if(trafficCar)traffic.push(g);else cars.push(g);return g
+}
+function makeNPC(x,z,i){
+ let g=new THREE.Group(),shirt=mat([0x9b5b39,0x356c91,0x5e7844,0x754b79,0xb38a32,0x454b55][i%6]),skin=mat(0xc99572),pants=mat([0x252832,0x343b49,0x222c26][i%3]),shoe=mat(0x111318);
+ let torso=new THREE.Mesh(new THREE.BoxGeometry(.62,.86,.36),shirt);torso.position.y=1.22;g.add(torso);let head=new THREE.Mesh(new THREE.SphereGeometry(.25,10,8),skin);head.position.y=1.84;g.add(head);
+ let limbs=[];for(let side of [-1,1]){let arm=new THREE.Group();arm.position.set(side*.39,1.52,0);let sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,.62,8),shirt);sleeve.position.y=-.29;arm.add(sleeve);g.add(arm);limbs.push(arm);let leg=new THREE.Group();leg.position.set(side*.17,.83,0);let legMesh=new THREE.Mesh(new THREE.CylinderGeometry(.13,.12,.72,8),pants);legMesh.position.y=-.34;leg.add(legMesh);let foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.13,.34),shoe);foot.position.set(0,-.7,.07);leg.add(foot);g.add(leg);limbs.push(leg)}
+ g.position.set(x,0,z);g.userData={home:new THREE.Vector3(x,0,z),phase:Math.random()*7,active:true,stunned:0,limbs,route:[new THREE.Vector3(x,0,z),new THREE.Vector3(x+(i%2?2.5:-2.5),0,z+4),new THREE.Vector3(x+(i%2?-2:2),0,z+8)],target:0,speed:.7+Math.random()*.35};scene.add(g);npcs.push(g);return g
+}
+function addPosters(){const loader=new THREE.TextureLoader();const imgs=['poster-meme.jpg','poster-photo.jpg'];const spots=[[-35,3,-22,1],[-35,3,18,1],[35,3,-35,-1],[35,3,12,-1],[-25,3,52,1],[25,3,-58,-1]];spots.forEach((v,i)=>{let tex=loader.load(imgs[i%2]);tex.colorSpace=THREE.SRGBColorSpace;let mesh=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.7),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));mesh.position.set(v[0],v[1],v[2]);mesh.rotation.y=v[3]===1?Math.PI/2:-Math.PI/2;scene.add(mesh);let border=new THREE.Mesh(new THREE.PlaneGeometry(2.7,2.9),mat(0xe5dfcf));border.position.copy(mesh.position);border.position.x+=v[3]*.025;border.rotation.copy(mesh.rotation);border.position.y-=.02;scene.add(border);mesh.position.z+=v[3]*.035;});}
+
+function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.9})}function box(x,y,z,w,h,d,color){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);scene.add(m);return m}
+function makeWorld(){scene=new THREE.Scene();scene.background=new THREE.Color(0x9cb0bc);scene.fog=new THREE.Fog(0x9cb0bc,35,115);scene.add(new THREE.HemisphereLight(0xffffff,0x59606a,2));let sun=new THREE.DirectionalLight(0xffe0b0,2.2);sun.position.set(-20,35,15);scene.add(sun);camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,180);renderer=new THREE.WebGLRenderer({canvas:$('world'),antialias:$('quality').value==='high'});renderer.setPixelRatio(Math.min(devicePixelRatio,$('quality').value==='low'?1:1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=$('quality').value==='high';
+box(0,-.3,0,180,.5,180,0x55575a);box(0,-.04,0,12,.08,180,0x303236);for(let z=-75;z<=75;z+=12){box(-12,.01,z,1.3,.04,4,0xe5d9a8);box(12,.01,z,1.3,.04,4,0xe5d9a8)}
+for(let x of [-27,27])for(let z=-65;z<=65;z+=28){let h=12+Math.random()*9;box(x,h/2,z,17,h,19,[0x777b80,0x8c8178,0x9a958a][Math.floor(Math.random()*3)]);for(let yy=2;yy<h-1;yy+=3)for(let xx=-6;xx<=6;xx+=4)box(x+xx,yy,z+9.56,.9,1.2,.08,0x344653)}
+for(let z=-55;z<=55;z+=22){box(-8,.5,z,2,1,5,0x426b38);box(8,.5,z+8,2,1,5,0x426b38);let trunk=box(-8,2,z,.35,3,.35,0x65462d);let crown=new THREE.Mesh(new THREE.SphereGeometry(2.1,7,6),mat(0x426b38));crown.position.set(-8,4,z);scene.add(crown)}
+// Реальные припаркованные автомобили: к ним можно подойти и сесть
+makeCar(-9,7,0x2255a0,false,Math.PI/2);makeCar(9,-3,0xb52d27,false,-Math.PI/2);makeCar(-17,28,0x2d713f,false,Math.PI/2);makeCar(17,-34,0xd4b33c,false,-Math.PI/2);
+// Дорожный трафик на двух полосах
+for(let i=0;i<7;i++){makeCar(-3.2,-68+i*21,[0x2255a0,0xb52d27,0x777777,0xd4b33c,0xeeeeee][i%5],true,0);makeCar(3.2,-58+i*21,[0x26724b,0x222222,0x9b5a27,0x7777aa][i%4],true,Math.PI)}
+// Магазин с вывеской и точкой взаимодействия
+box(-14,2,-9,8,4,5,0xb7a58d);box(-14,2.7,-6.43,6,1.2,.08,0x294e65);box(-14,3.55,-6.35,5.7,.28,.1,0xf2c24e);
+// Видимые прохожие на тротуарах и возле магазина
+for(let i=0;i<16;i++){let side=i%2===0?-1:1;let z=-48+Math.floor(i/2)*13;makeNPC(side*(10+Math.random()*5),z,i)}
+makeNPC(-9,-12,18);makeNPC(-19,-5,19);
+ employer=makeNPC(-13,-19,30);employer.userData.employer=true;employer.userData.active=false;
+ // Яркая метка работодателя над головой
+ const jobHalo=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,8,24),new THREE.MeshBasicMaterial({color:0xffd34d}));
+ jobHalo.rotation.x=Math.PI/2;jobHalo.position.y=2.85;employer.add(jobHalo);
+ const exMark=new THREE.Mesh(new THREE.ConeGeometry(.22,.48,8),new THREE.MeshBasicMaterial({color:0xffd34d}));
+ exMark.position.y=3.35;employer.add(exMark);
+// Главный герой: low-poly пацанчик в синей куртке, кепке и очках
+player=new THREE.Group();
+const jacket=mat(0x1455b5), pants=mat(0x17191f), skin=mat(0xd7a47f), capMat=mat(0xb69b75), shoeMat=mat(0x111318), glassMat=new THREE.MeshStandardMaterial({color:0x101820,metalness:.25,roughness:.25});
+const torso=new THREE.Mesh(new THREE.BoxGeometry(.92,1.12,.52),jacket);torso.position.y=1.42;player.add(torso);
+const hood=new THREE.Mesh(new THREE.SphereGeometry(.48,10,8),jacket);hood.scale.set(1,1.12,.72);hood.position.set(0,1.92,.12);player.add(hood);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.22,8),skin);neck.position.y=2.02;player.add(neck);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.39,12,10),skin);head.position.y=2.35;player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.4,10,7,0,Math.PI*2,0,Math.PI*.48),mat(0x493326));hair.position.set(0,2.48,0);player.add(hair);
+const capTop=new THREE.Mesh(new THREE.CylinderGeometry(.39,.4,.18,10),capMat);capTop.position.set(0,2.68,-.02);player.add(capTop);
+const brim=new THREE.Mesh(new THREE.BoxGeometry(.58,.055,.34),capMat);brim.position.set(0,2.61,.25);player.add(brim);
+// Очки спереди лица
+for(const x of [-.19,.19]){const lens=new THREE.Mesh(new THREE.BoxGeometry(.27,.16,.045),glassMat);lens.position.set(x,2.37,.355);player.add(lens)}
+const bridge=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,.045),glassMat);bridge.position.set(0,2.38,.38);player.add(bridge);
+player.userData.limbs=[];
+for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.55,1.78,0);const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.78,7),jacket);sleeve.position.y=-.34;arm.add(sleeve);const hand=new THREE.Mesh(new THREE.SphereGeometry(.13,7,6),skin);hand.position.y=-.78;arm.add(hand);player.add(arm);player.userData.limbs.push(arm);
+const leg=new THREE.Group();leg.position.set(side*.23,.88,0);const trouser=new THREE.Mesh(new THREE.CylinderGeometry(.17,.14,.78,7),pants);trouser.position.y=-.38;leg.add(trouser);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.28,.16,.42),shoeMat);shoe.position.set(0,-.78,.09);leg.add(shoe);player.add(leg);player.userData.limbs.push(leg)}
+scene.add(player);player.position.set(0,0,8);addPosters();
+ jobTarget=new THREE.Vector3(18,0,34);jobMarker=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.12,24),new THREE.MeshBasicMaterial({color:0x45ff75,transparent:true,opacity:.8}));jobMarker.position.copy(jobTarget);jobMarker.position.y=.08;jobMarker.visible=false;scene.add(jobMarker);
+ deliveryMarker=new THREE.Group();
+ const dBase=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.12,24),new THREE.MeshBasicMaterial({color:0x48e88b,transparent:true,opacity:.8}));
+ const dBeam=new THREE.Mesh(new THREE.CylinderGeometry(.16,.42,5,12,1,true),new THREE.MeshBasicMaterial({color:0x48e88b,transparent:true,opacity:.24,side:THREE.DoubleSide}));
+ dBeam.position.y=2.5;deliveryMarker.add(dBase,dBeam);deliveryMarker.position.copy(jobTarget);deliveryMarker.position.y=.08;deliveryMarker.visible=false;scene.add(deliveryMarker);
+ clock=new THREE.Clock();renderStore();}
+
+
+const products=[
+ {id:'snack',name:'Перекус',desc:'Восстанавливает настроение',price:25},
+ {id:'soda',name:'Газява',desc:'Холодная газировка',price:35},
+ {id:'pickaxe',name:'Кирка',desc:'Инструмент для игровых заданий',price:120},
+ {id:'chrome',name:'Хромки',desc:'Коллекционный городской аксессуар',price:80},
+ {id:'cap',name:'Кепка',desc:'Косметика для персонажа',price:60},
+ {id:'energy',name:'Энергетик',desc:'Бонус к скорости на 30 секунд',price:45}
+];
+let inventory=(()=>{try{return JSON.parse(localStorage.getItem('ngc-inventory')||'{}')}catch(e){return {}}})();
+function saveInventory(){try{localStorage.setItem('ngc-inventory',JSON.stringify(inventory))}catch(e){}}
+function renderStore(){if(!$('shopItems'))return;$('shopCash').textContent='$'+cash;$('shopItems').innerHTML=products.map(p=>`<div class="shopItem"><b>${p.name} · $${p.price}</b><small>${p.desc}</small><button data-buy="${p.id}">КУПИТЬ</button></div>`).join('');$('inventory').textContent=products.filter(p=>inventory[p.id]).map(p=>`${p.name}: ${inventory[p.id]} шт.`).join(' · ')||'Пока пусто';$('shopItems').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buyItem(b.dataset.buy));}
+function buyItem(id){const p=products.find(x=>x.id===id);if(!p)return;if(cash<p.price){toast('Не хватает денег!');return}setCash(cash-p.price);inventory[id]=(inventory[id]||0)+1;saveInventory();renderStore();toast(`Куплено: ${p.name} · -$${p.price}`)}
+function openShop(){renderStore();$('shopModal').style.display='flex'}
+$('closeShop').onclick=()=>$('shopModal').style.display='none';
+$('jobStart').onclick=()=>{if(jobActive){toast('Сначала закончи текущую доставку');return}jobActive=true;jobMarker.visible=true;$('shopModal').style.display='none';$('mission').textContent='РАБОТА: иди к зелёной метке на востоке района';toast('Работа началась! Доберись до зелёной метки.');};
+function animate(){if(!gameStarted)return;requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let f=(keys.w||keys.ArrowUp?-1:0)+(keys.s||keys.ArrowDown?1:0)+joy.y;let s=(keys.d||keys.ArrowRight?1:0)+(keys.a||keys.ArrowLeft?-1:0)+joy.x;let v=running?10:5.5;let dir=new THREE.Vector3(s,0,f);if(dir.length()>1)dir.normalize();if(driving){
+ let throttle=(gasHeld||keys.w||keys.ArrowUp||keys.Shift)?1:0;
+ let reverse=(brakeHeld||keys.s||keys.ArrowDown)?1:0;
+ let steering=steerHeld||((keys.d||keys.ArrowRight)?1:0)-((keys.a||keys.ArrowLeft)?1:0);
+ if(!gasHeld&&!brakeHeld&&!keys.w&&!keys.ArrowUp&&!keys.s&&!keys.ArrowDown)throttle=Math.max(0,-joy.y);
+ if(!steerHeld)steering=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+joy.x;
+ let speed=driving.userData.speed;
+ speed+=throttle*15*dt;speed-=reverse*24*dt;
+ if(!throttle&&!reverse)speed*=Math.max(0,1-1.6*dt);
+ driving.userData.speed=THREE.MathUtils.clamp(speed,-5,28);
+ driving.rotation.y-=steering*1.65*dt*(Math.min(Math.abs(driving.userData.speed),18)/10)*(driving.userData.speed<0?-1:1);
+ driving.position.x+=Math.sin(driving.rotation.y)*driving.userData.speed*dt;driving.position.z+=Math.cos(driving.rotation.y)*driving.userData.speed*dt;player.position.copy(driving.position);player.position.y=0;player.visible=false;}else{player.visible=true;player.position.x+=dir.x*v*dt;player.position.z+=dir.z*v*dt;}player.position.x=THREE.MathUtils.clamp(player.position.x,-42,42);player.position.z=THREE.MathUtils.clamp(player.position.z,-80,80);
+for(const c of traffic){c.position.z+=c.userData.speed*dt;if(c.position.z>86)c.position.z=-86;for(const w of c.userData.wheels)w.rotation.x+=dt*7;}
+for(const c of cars){if(c.userData.wheels)for(const w of c.userData.wheels)if(driving===c)w.rotation.x+=Math.abs(c.userData.speed)*dt*1.8;}
+for(const n of npcs){n.userData.phase+=dt;if(n.userData.stunned>0){n.userData.stunned-=dt;if(n.userData.stunned<=0){n.visible=true;n.userData.active=true;n.position.copy(n.userData.home);n.userData.target=0}}else if(n.userData.active&&!n.userData.employer){let target=n.userData.route[n.userData.target];let dx=target.x-n.position.x,dz=target.z-n.position.z,dist=Math.hypot(dx,dz);if(dist<.35)n.userData.target=(n.userData.target+1)%n.userData.route.length;else{n.position.x+=dx/dist*n.userData.speed*dt;n.position.z+=dz/dist*n.userData.speed*dt;n.rotation.y=Math.atan2(dx,dz);let swing=Math.sin(n.userData.phase*8)*.45;n.userData.limbs[1].rotation.x=swing;n.userData.limbs[3].rotation.x=-swing;n.userData.limbs[0].rotation.x=-swing*.5;n.userData.limbs[2].rotation.x=swing*.5;}}}
+if(jobMarker&&jobMarker.visible)jobMarker.rotation.y+=dt*.8;
+if(deliveryMarker&&deliveryMarker.visible){deliveryMarker.rotation.y+=dt*.7;deliveryMarker.position.y=.08+Math.sin(performance.now()*.002)*.08;}
+if(jobActive&&!driving&&player.position.distanceTo(jobTarget)<4.5){jobActive=false;if(jobMarker)jobMarker.visible=false;if(deliveryMarker)deliveryMarker.visible=false;missionCount++;setCash(cash+150);$('mission').textContent='ЗАКАЗ ДОСТАВЛЕН: +$150';toast('Доставка выполнена! +$150');}
+nearby=null;let best=999;if(!driving){for(const c of cars){let d=distance(player,c);if(d<best){best=d;nearby={type:'car',obj:c,d}}}for(const n of npcs){if(n.userData.active||n.userData.employer){let d=distance(player,n);if(d<best){best=d;nearby={type:n.userData.employer?'employer':'npc',obj:n,d}}}}let shopD=player.position.distanceTo(new THREE.Vector3(-14,0,-9));if(shopD<best){best=shopD;nearby={type:'shop',obj:null,d:shopD}}if(best>4.5)nearby=null}else nearby={type:'driving',obj:driving,d:0};
+$('prompt').textContent=nearby?(nearby.type==='car'?'Рядом машина — нажми ДЕЙСТВИЕ, чтобы сесть':nearby.type==='employer'?'КУРЬЕРСКАЯ СЛУЖБА — ДЕЙСТВИЕ: взять заказ':nearby.type==='npc'?'Прохожий рядом — ДЕЙСТВИЕ: разговор / ИМПУЛЬС: аркадный эффект':nearby.type==='shop'?'МАГАЗИН 24/7 — нажми ДЕЙСТВИЕ или МАГАЗИН':'ДЕЙСТВИЕ — выйти из машины'):'Найди работодателя с жёлтой меткой, чтобы начать работу курьером';
+let focus=driving?driving.position:player.position;
+let camTarget=new THREE.Vector3(focus.x+Math.sin(cameraYaw)*cameraDistance,Math.max(2.2,cameraPitch*cameraDistance+1.5),focus.z+Math.cos(cameraYaw)*cameraDistance);
+camera.position.lerp(camTarget,1-Math.pow(.001,dt));if(dir.lengthSq()>.01){player.rotation.y=Math.atan2(dir.x,dir.z);player.userData.walkT=(player.userData.walkT||0)+dt*(running?13:8);let a=Math.sin(player.userData.walkT)*(running?.72:.42);player.userData.limbs[0].rotation.x=a;player.userData.limbs[1].rotation.x=-a;player.userData.limbs[2].rotation.x=-a;player.userData.limbs[3].rotation.x=a}else{player.userData.limbs.forEach((limb,i)=>limb.rotation.x=THREE.MathUtils.damp(limb.rotation.x,0,8,dt))}jumpV-=18*dt;player.position.y+=jumpV*dt;if(player.position.y<0){player.position.y=0;jumpV=0}camera.lookAt(focus.x,1.2,focus.z);drawMiniMap();renderer.render(scene,camera)}
+
+function drawMiniMap(){
+ const c=$('minimap');if(!c||!player)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#101b24';ctx.fillRect(0,0,w,h);
+ // streets and blocks in a compact top-down map
+ ctx.fillStyle='#303943';ctx.fillRect(w*.43,0,w*.14,h);ctx.fillRect(0,h*.43,w,h*.14);
+ ctx.strokeStyle='#c9b77a';ctx.lineWidth=2;ctx.setLineDash([9,9]);ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();ctx.setLineDash([]);
+ for(let x=28;x<w;x+=62)for(let y=24;y<h;y+=58){ctx.fillStyle='#52616b';ctx.fillRect(x,y,28,22);ctx.fillStyle='#71818a';ctx.fillRect(x+4,y+4,20,14)}
+ const px=player.position.x,pz=player.position.z,scale=2.0;
+ function dot(x,z,color,r){let dx=w/2+(x-px)*scale,dz=h/2+(z-pz)*scale;if(dx>-8&&dx<w+8&&dz>-8&&dz<h+8){ctx.fillStyle=color;ctx.beginPath();ctx.arc(dx,dz,r,0,Math.PI*2);ctx.fill()}}
+ if(jobActive){ctx.strokeStyle='#4dff9b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w/2+(jobTarget.x-px)*scale,h/2+(jobTarget.z-pz)*scale);ctx.stroke();dot(jobTarget.x,jobTarget.z,'#4dff9b',9)}
+ if(employer)dot(employer.position.x,employer.position.z,'#ffd34d',7);
+ dot(-14,-9,'#65b9ff',5);
+ ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(w/2,h/2,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#071018';ctx.lineWidth=3;ctx.stroke();
+}
+function holdButton(id,down,up){const el=$(id);if(!el)return;el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);down()};el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>up();}
+holdButton('gasBtn',()=>gasHeld=true,()=>gasHeld=false);
+holdButton('brakeBtn',()=>brakeHeld=true,()=>brakeHeld=false);
+holdButton('steerLeft',()=>steerHeld=-1,()=>{if(steerHeld===-1)steerHeld=0});
+holdButton('steerRight',()=>steerHeld=1,()=>{if(steerHeld===1)steerHeld=0});
+$('inventoryBtn').onclick=()=>{renderInventory();$('inventoryModal').style.display='flex'};
+$('closeInventory').onclick=()=>$('inventoryModal').style.display='none';
+function renderInventory(){
+ const list=$('inventoryList');if(!list)return;
+ const owned=products.filter(p=>inventory[p.id]);
+ list.innerHTML=owned.length?owned.map(p=>`<div class="invLine"><b>${p.name}</b> <span style="float:right;color:#ffe08a">× ${inventory[p.id]}</span><div style="color:#9eabb8;font-size:11px;margin-top:4px">${p.desc}</div></div>`).join(''):'<div class="invLine">Инвентарь пока пуст. Загляни в магазин 24/7.</div>';
+}
+const worldCanvas=$('world');
+worldCanvas.addEventListener('pointerdown',e=>{if(e.clientX<150&&e.clientY>innerHeight-180)return;if(e.clientX>innerWidth-170&&e.clientY>innerHeight-210)return;cameraDragging=true;lastCamX=e.clientX;lastCamY=e.clientY;});
+window.addEventListener('pointermove',e=>{if(!cameraDragging)return;let dx=e.clientX-lastCamX,dy=e.clientY-lastCamY;lastCamX=e.clientX;lastCamY=e.clientY;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.004,.18,1.15)});
+window.addEventListener('pointerup',()=>cameraDragging=false);
+worldCanvas.addEventListener('wheel',e=>{cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.01,5,17)});
+function requestLandscape(){
+ try{if(!document.fullscreenElement){const p=document.documentElement.requestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}
+ if(screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});
+ }catch(e){}
+}
+
+$('interact').onclick=()=>{if(driving){const old=driving;driving=null;player.visible=true;player.position.set(old.position.x+2,0,old.position.z);$('driveControls').style.display='none';toast('Ты вышел из машины');return}if(!nearby){toast('Подойди к машине, прохожему или магазину');return}if(nearby.type==='car'){driving=nearby.obj;driving.userData.speed=0;$('driveControls').style.display='flex';toast('Ты сел в машину! Используй педали и руль.');}else if(nearby.type==='employer'){
+ if(jobActive){toast('У тебя уже есть активный заказ!');return}
+ jobActive=true;jobMarker.visible=true;if(deliveryMarker)deliveryMarker.visible=true;
+ $('mission').textContent='КУРЬЕР: доставь посылку в отмеченную точку на карте';
+ $('mission').textContent='КУРЬЕР: доставь посылку • $150';toast('Заказ принят! Следуй по GPS к зелёной метке.');
+ }else if(nearby.type==='npc'){toast('Прохожий: «Здорово!»')}else if(nearby.type==='shop'){openShop()}};
+$('shopBuy').onclick=()=>openShop();
+$('arcade').onclick=()=>{if(driving){toast('В машине это недоступно');return}let n=npcs.filter(x=>x.userData.active&&!x.userData.employer).sort((a,b)=>distance(player,a)-distance(player,b))[0];if(!n||distance(player,n)>5){toast('Рядом нет NPC');return}if(n.userData.employer){toast('Это работодатель. Нажми ДЕЙСТВИЕ, чтобы взять заказ.');return}n.userData.active=false;n.visible=false;n.userData.stunned=8;try{const fx=$('npcAudio');fx.pause();fx.currentTime=0;fx.volume=.8;fx.play().catch(()=>{});}catch(e){}setCash(cash+5);toast('Аркадный эффект! NPC временно выбывает и вернётся. +$5');};
+$('radioToggle').onclick=()=>{$('radioPanel').style.display=$('radioPanel').style.display==='flex'?'none':'flex'};
+$('radioPlay').onclick=()=>{if(!driving){toast('Сначала сядь в машину');return}carAudio.volume=Number($('volume').value)/100*.7;carAudio.play().then(()=>{ $('radioName').textContent='♫ RADIO LOS SANTOS';toast('Радио включено')}).catch(()=>toast('Не удалось запустить радио'))};
+$('radioStop').onclick=()=>{carAudio.pause();carAudio.currentTime=0;$('radioName').textContent='RADIO LOS SANTOS'};
+$('start').onclick=async()=>{
+ requestLandscape();
+ const btn=$('start'),oldText=btn.textContent;
+ btn.disabled=true;btn.textContent='ЗАГРУЗКА ГОРОДА...';
+ try{
+  await loadThree();
+  if(!renderer)makeWorld();
+  $('menu').style.display='none';$('game').style.display='block';
+  gameStarted=true;clock.start();animate();
+ }catch(err){
+  console.error('Game start failed:',err);
+  let panel=$('startError');
+  if(!panel){panel=document.createElement('div');panel.id='startError';panel.style.cssText='position:fixed;z-index:99;left:5%;right:5%;bottom:18px;padding:14px;background:#240d0d;border:1px solid #ff7777;border-radius:12px;color:#fff;font:13px Arial;white-space:pre-wrap;max-height:35vh;overflow:auto';$('menu').appendChild(panel)}
+  panel.textContent='НЕ УДАЛОСЬ ЗАПУСТИТЬ ИГРУ\\n'+(err?.message||String(err))+'\\n\\nЕсли открываешь index.html напрямую, запусти проект через локальный сервер.';
+ }finally{btn.disabled=false;btn.textContent=oldText}
+};$('backMenu').onclick=()=>{gameStarted=false;$('game').style.display='none';$('menu').style.display='flex'};$('run').onpointerdown=()=>running=true;$('run').onpointerup=$('run').onpointerleave=()=>running=false;$('jump').onclick=()=>{if(player&&player.position.y<=.01)jumpV=7};
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});window.addEventListener('keyup',e=>keys[e.key]=false);window.addEventListener('resize',()=>{if(renderer&&camera){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});
+let stick=$('stick'),nub=$('nub'),active=false;function moveStick(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=39;if(len>max){dx=dx/len*max;dy=dy/len*max}joy.x=dx/max;joy.y=dy/max;nub.style.transform=`translate(${dx}px,${dy}px)`}stick.onpointerdown=e=>{active=true;stick.setPointerCapture(e.pointerId);moveStick(e)};stick.onpointermove=e=>{if(active)moveStick(e)};stick.onpointerup=stick.onpointercancel=()=>{active=false;joy.x=joy.y=0;nub.style.transform='translate(0,0)'};
+window.addEventListener('error',e=>{console.error(e.error||e.message)});
+window.addEventListener('unhandledrejection',e=>{console.error(e.reason)});
+</script></body></html>
